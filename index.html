@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DOS VEGAS — Entry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page page-entry">
+  <div class="bg-glow"></div>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="badge">LAS VEGAS • DOS CASINO</div>
+      <h1 class="title">DOS VEGAS</h1>
+      <p class="sub">디스코드에서 받은 <b class="sevenText">티켓 코드</b>를 입력하세요</p>
+    </header>
+
+    <section class="card entry-card">
+      <div class="neon-line"></div>
+
+      <form id="entryForm" class="entry-form" autocomplete="off">
+        <label class="field">
+          <span class="field-label">티켓 코드</span>
+          <input id="entryCode" class="field-input" placeholder="예: A1B2C3D4" maxlength="8" />
+        </label>
+
+        <button class="btn btn-big" type="submit">
+          <span class="btn-ico">🎟️</span>
+          <span class="btn-txt">입장</span>
+          <span class="btn-sub">VERIFY TICKET</span>
+        </button>
+
+        <div id="entryMsg" class="hint"></div>
+      </form>
+    </section>
+
+    <footer class="foot">
+      <small>© DOS Server — Vegas Theme</small>
+    </footer>
+  </main>
+
+  <script>
+    // ✅ 여기만 너 환경에 맞게 바꾸면 됨 (봇 서버 주소)
+    const API_BASE = "https://carbon-following-whose-millennium.trycloudflare.com"; // 예: https://xxxx.trycloudflare.com
+
+    const form = document.getElementById("entryForm");
+    const input = document.getElementById("entryCode");
+    const msg = document.getElementById("entryMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "";
+
+      const code = (input.value || "").trim().toUpperCase();
+      if (!/^[A-Z0-9]{8}$/.test(code)) {
+        msg.textContent = "코드는 영문/숫자 8자리여야 합니다.";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/api/redeem`, {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({ code })
+        });
+
+        const data = await res.json().catch(()=> ({}));
+        if (!res.ok) {
+          msg.textContent = data.error || "코드가 유효하지 않거나 이미 사용되었습니다.";
+          return;
+        }
+
+        // 세션 저장 후 main으로 이동
+        localStorage.setItem("dos_session_id", data.session_id);
+        localStorage.setItem("dos_ticket_value", String(data.value || 0));
+        window.location.href = "main.html";
+      } catch (err) {
+        msg.textContent = "서버 연결 실패. API_BASE 주소를 확인하세요.";
+      }
+    });
+  </script>
+</body>
+</html>

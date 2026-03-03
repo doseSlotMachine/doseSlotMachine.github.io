@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DOS VEGAS — Slot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page page-main">
+  <div class="bg-glow"></div>
+
+  <div class="decor-layer" aria-hidden="true">
+    <span class="decor d1">🎲</span>
+    <span class="decor d2">💎</span>
+    <span class="decor d3">🃏</span>
+    <span class="decor d4">💰</span>
+    <span class="decor d5">♦️</span>
+    <span class="decor d6">♠️</span>
+    <span class="decor d7">💎</span>
+    <span class="decor d8">💰</span>
+    <span class="decor d9">🪙</span>
+    <span class="decor d10">🃏</span>
+    <span class="decor d11">💵</span>
+    <span class="decor d12">🎰</span>
+    <span class="decor d13">💎</span>
+    <span class="decor d14">💰</span>
+    <span class="decor d15">♣️</span>
+    <span class="decor d16">♥️</span>
+  </div>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="badge" id="badgeCode">LAS VEGAS • DOS CASINO</div>
+      <h1 class="title">DOS VEGAS SLOT</h1>
+      <p class="sub">10초 스핀 · 3초마다 릴이 하나씩 “딱” 멈춤 — <b class="sevenText">777</b>이면 JACKPOT</p>
+    </header>
+
+    <section class="slot-machine card" aria-label="슬롯 머신">
+      <!-- 상단 네온 마퀴 -->
+      <div class="marquee">
+        <span class="marquee-text">🎰 SLOT • 💰 GOLD • 💎 DIAMOND • ♠️ ♥️ ♦️ ♣️ • JACKPOT • 🎲 DICE • NEON • DING DING</span>
+      </div>
+
+      <div class="machine-shell">
+        <!-- 좌우 전구 -->
+        <div class="bulb-row left" aria-hidden="true"></div>
+        <div class="bulb-row right" aria-hidden="true"></div>
+
+        <!-- 릴 3개 -->
+        <div class="reels">
+          <div class="reel" data-reel="1">
+            <div class="reel-window">
+              <div class="reel-strip" id="strip1"></div>
+            </div>
+          </div>
+          <div class="reel" data-reel="2">
+            <div class="reel-window">
+              <div class="reel-strip" id="strip2"></div>
+            </div>
+          </div>
+          <div class="reel" data-reel="3">
+            <div class="reel-window">
+              <div class="reel-strip" id="strip3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 레버 + 버튼/상태 -->
+        <div class="controls">
+          <div class="lever-box" aria-hidden="true">
+            <div class="lever-base"></div>
+            <div class="lever-arm" id="leverArm">
+              <div class="lever-grip"></div>
+            </div>
+            <div class="lever-ball"></div>
+          </div>
+
+          <div class="panel">
+            <button id="spinBtn" class="btn btn-big">
+              <span class="btn-ico">🎰</span>
+              <span class="btn-txt">돌리기</span>
+              <span class="btn-sub">PULL & SPIN</span>
+            </button>
+
+            <div class="status">
+              <div class="line">
+                <span class="label">결과</span>
+                <span id="resultText" class="value">---</span>
+              </div>
+              <div class="line">
+                <span class="label">시도</span>
+                <span id="triesText" class="value">0</span>
+              </div>
+              <div class="line">
+                <span class="label">하이프</span>
+                <span id="hypeText" class="value">0%</span>
+              </div>
+            </div>
+
+            <div class="audio-bar">
+              <button id="musicToggle" class="chip">🔈 BGM ON</button>
+              <div class="vol">
+                <span>VOL</span>
+                <input id="musicVol" type="range" min="0" max="1" step="0.01" value="0.55" />
+              </div>
+              <div class="hint tiny">* 첫 클릭 이후 자동재생 제한 해제됨</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="banner" class="banner" aria-live="polite"></div>
+        <canvas id="fxCanvas" class="fx"></canvas>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <small>© DOS Server — Vegas Vibes</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
